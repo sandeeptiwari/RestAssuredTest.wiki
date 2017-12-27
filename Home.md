@@ -67,3 +67,24 @@ public void test() {
     RestAssured.get("/foos").then().assertThat()
       .body("size()", is(2));
 }
+
+### Q. In REST Assured, how can I check if a field is present or not in the response?
+       How can I make sure that my response, let's say it is in JSON, either contains or does not contain a specific 
+     field?
+
+when()
+    .get("/person/12345")
+.then()
+    .body("surname", isPresent()) // Doesn't work...
+    .body("age", isNotPresent()); // ...But that's the idea.
+I'm looking for a way to assert whether my JSON will contain or not the fields age and surname.
+
+### Ans.
+You can use the Hamcrest matcher hasKey() on JSON strings as well.
+
+when()
+    .get("/person/12345")
+.then()
+    .body("$", hasKey("surname"))
+    .body("$", not(hasKey("age")));
+
