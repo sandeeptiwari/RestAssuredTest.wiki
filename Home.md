@@ -82,9 +82,9 @@ I'm looking for a way to assert whether my JSON will contain or not the fields a
 ### Ans.
 You can use the Hamcrest matcher hasKey() on JSON strings as well.
 
-when()
-    .get("/person/12345")
-.then()
-    .body("$", hasKey("surname"))
-    .body("$", not(hasKey("age")));
+`when()`
+    `.get("/person/12345")`
+`.then()`
+    `.body("$", hasKey("surname"))`
+    `.body("$", not(hasKey("age")));`
 
