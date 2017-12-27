@@ -11,3 +11,7 @@ Welcome to the RestAssuredTest wiki!
             .get(getRestOperationPath())
         .then()
             .extract().body().as(list.getClass());
+
+### Q.Rest Assured - can't POST with Parameters and Body.
+### Ans.
+        given().queryParam("name, "value").body(..).when().post(..);
